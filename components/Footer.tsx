@@ -1,6 +1,6 @@
 import Link from 'next/link';import {nav,site} from '@/lib/site';import Logo from './Logo';
 export default function Footer(){return(<footer className="bg-deep text-white/70"><div className="wrap grid gap-10 py-14 md:grid-cols-4">
-<div><Logo/><p className="mt-4 max-w-xs text-sm">Financial, tax, risk and business advisory for organisations in Nigeria and Canada.</p></div>
+<div><Logo/></div>
 <div><p className="mb-3 font-semibold text-white">Explore</p><ul className="space-y-2 text-sm">{nav.map(([l,h])=><li key={h}><Link href={h} className="hover:text-gold">{l}</Link></li>)}</ul></div>
 {site.offices.map(o=><div key={o.name}><p className="mb-3 font-semibold text-white">{o.name}</p><address className="space-y-1 text-sm not-italic">{o.lines.map(l=><p key={l}>{l}</p>)}</address></div>)}
 </div><div className="border-t border-white/10"><div className="wrap flex flex-col items-center justify-between gap-2 py-5 text-xs md:flex-row"><span className="flex flex-wrap gap-x-5 gap-y-1"><a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a><a href={`tel:${site.phone}`} className="hover:text-gold">{site.phoneDisplay}</a><Link href="/privacy" className="hover:text-gold">Privacy</Link><Link href="/terms" className="hover:text-gold">Terms</Link></span><span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span></div></div></footer>)}
