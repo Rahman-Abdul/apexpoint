@@ -8,3 +8,4 @@ Commands: `npm install`, `npm run dev`, `npm run lint` (tsc), `npm run build`, `
 5. Forms: create a Resend account, verify the domain, set RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL. Until set, the form honestly reports non-delivery.
 Replace all [bracketed] placeholders in `lib/site.ts` and the pages. Articles: swap `getArticles()` for a CMS call.
 # apexpoint
+# apexpoint

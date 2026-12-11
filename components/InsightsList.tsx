@@ -1,0 +1,7 @@
+'use client';
+import Link from 'next/link';import {useState} from 'react';import {Search} from 'lucide-react';import {Article,categories} from '@/lib/site';
+export default function InsightsList({articles}:{articles:Article[]}){const [q,setQ]=useState('');const [c,setC]=useState('All');
+const r=articles.filter(a=>(c==='All'||a.category===c)&&(a.title+a.excerpt).toLowerCase().includes(q.toLowerCase()));
+return(<div><div className="mb-8 flex flex-col gap-4 md:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-3.5 h-4 w-4 text-slate2"/><input aria-label="Search insights" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search insights" className="min-h-[44px] w-full rounded-md border border-line pl-9 pr-3"/></div>
+<select aria-label="Category" value={c} onChange={e=>setC(e.target.value)} className="min-h-[44px] rounded-md border border-line px-3"><option>All</option>{categories.map(x=><option key={x}>{x}</option>)}</select></div>
+{r.length===0?<p className="text-slate2">No articles match. Clear the search or choose another category.</p>:<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{r.map(a=><Link key={a.slug} href={`/insights/${a.slug}`} className="card block"><p className="text-xs font-semibold text-gold">{a.category}</p><h3 className="mt-2 text-lg font-bold text-navy">{a.title}</h3><p className="mt-2 text-sm text-slate2">{a.excerpt}</p></Link>)}</div>}</div>)}

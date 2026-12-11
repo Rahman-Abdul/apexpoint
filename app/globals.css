@@ -1,0 +1,30 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}body{@apply font-body text-deep bg-white antialiased overflow-x-hidden}
+h1,h2,h3{@apply font-head tracking-tight}
+:focus-visible{outline:2px solid #D5AA55;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.btn{@apply inline-flex min-h-[44px] items-center justify-center rounded-md px-6 text-sm font-semibold transition-colors}
+.btn-gold{@apply btn bg-gold text-deep hover:bg-[#c29a48]}
+.btn-line{@apply btn border border-white/40 text-white hover:bg-white/10}
+.btn-navy{@apply btn bg-navy text-white hover:bg-deep}
+.wrap{@apply mx-auto w-full max-w-6xl px-5 md:px-8}
+.card{@apply rounded-md border border-line bg-white p-6 transition-colors hover:border-gold}
+.rule{@apply block h-[2px] w-12 bg-gold}
+
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rule{transform-origin:left;animation:grow .9s ease-out both}
+.card{@apply hover:-translate-y-1 hover:shadow-lg}
+.card,.btn{@apply duration-300}
+h1,h2,h3{font-weight:600!important;text-wrap:balance;letter-spacing:-.015em}
+p,li{text-wrap:pretty}
+body{font-size:1.0625rem;line-height:1.7}
+.btn{@apply tracking-wide hover:-translate-y-0.5 hover:shadow-md active:translate-y-0}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-in{animation:pagein .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes plout{to{opacity:0;visibility:hidden}}
+.pl{animation:plout .01s 5s forwards}
+::selection{background:#D5AA55;color:#091D30}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.2) translate3d(-2%,-2%,0)}}
+.kb{animation:kb 24s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(400%) skewX(-18deg)}}
+.sweep{animation:sweep 10s ease-in-out infinite}
